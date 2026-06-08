@@ -198,8 +198,13 @@ fn error_kind_macro(input: TokenStream) -> TokenStream {
         }
     });
 
+    let doc = format!(
+        "Returns the corresponding [`{}`] for this error.",
+        quote!(#kind_enum)
+    );
     let expanded = quote! {
         impl #name {
+            #[doc = #doc]
             pub fn kind(&self) -> #kind_enum {
                 match self {
                     #(#match_arms)*
